@@ -89,8 +89,8 @@ function receieveRequestResponse(request, response) {
         response.setHeader('Content-Type', 'text/plain');
         
              if(request.url === '/api/profile') {
-            let body = '';
-            request.on('data', function(incomingData) {
+                let body = '';
+                request.on('data', function(incomingData) {
                 body += incomingData;
             });
         
@@ -114,11 +114,16 @@ function receieveRequestResponse(request, response) {
                 }
             });
         
+    } else if(request.url === '/api/episodes') {
+        response.setHeader('Content-Type', 'text/plain');
+        response.statusCode = 200;
+        response.end('POST episode route reached');
     } else {
         response.setHeader('Content-Type', 'text/plain');
         response.statusCode = 404;
         response.end('Route not found'); 
         }
+    
     } else if(request.method === 'PATCH') {
         if(request.url === '/api/profile') {
             let body = '';

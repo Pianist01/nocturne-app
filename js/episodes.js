@@ -27,7 +27,7 @@ function displayEpisodes() {
 
   exitEpisodeBtn.addEventListener('click', (e) => {
     function closeContainer() {
-      contentContainer.style.width = '0';
+      contentContainer.style.transform = 'translateX(-100%)';
       episodeContainerImage.remove();
       productionType.remove();
       episodeListContainer.remove();
@@ -41,7 +41,7 @@ function displayEpisodes() {
 
   const episodeContainerImage = document.createElement('img');
   episodeContainerImage.classList.add('episode-image');
-  episodeContainerImage.src = 'img/abelKneeling.png';
+  episodeContainerImage.src = 'img/abel-endgame-show.webp';
 
   const productionType = document.createElement('div');
   productionType.classList.add('production-type');
@@ -105,14 +105,14 @@ function displayEpisodes() {
       const episodeId = closestId.getAttribute('episode-id');
       const numberId = Number(episodeId) - 1;
       console.log(numberId);
-      displayVideo(numberId);
+      displayVideo(numberId);   
     })
 
 
   contentContainer.append(exitEpisodeBtn, episodeContainerImage, productionType, episodeListContainer, episodeListTitle, episodeList);
 
   function openContainer() {
-    contentContainer.style.width = '100vw';
+    contentContainer.style.transform = 'translateX(0)';
   }
   requestAnimationFrame(openContainer);
 

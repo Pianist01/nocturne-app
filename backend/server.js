@@ -116,8 +116,56 @@ function receieveRequestResponse(request, response) {
         
     } else if(request.url === '/api/episodes') {
         response.setHeader('Content-Type', 'text/plain');
-        response.statusCode = 200;
-        response.end('POST episode route reached');
+        let accumData = '';
+        request.on('data', function(data) {
+            accumData += data;
+        })
+        request.on('end', function() {
+            try {
+                const parsedData = JSON.parse(accumData);
+                console.log(parsedData);
+                if(typeof parsedData !== 'object' || parsedData === null || Array.isArray(parsedData)) {
+                    response.statusCode = 400;
+                    response.end('Invalid episode data');
+                    return;
+                }
+                if(typeof parsedData.title !== 'string' || !Number.isInteger(parsedData.duration) || Number(parsedData.duration) <= 0) {
+                    response.statusCode = 400;
+                    response.end('Invalid episode data');
+                    return;
+                } else {
+                    const trimmedTitle = parsedData.title.trim();
+                    if(trimmedTitle === '') { 
+                        response.statusCode = 400;
+                        response.end('Invalid episode data');
+                        return;
+                    } else {
+                        const grabIds = episodes.map(function(episode) {
+                            return episode.id;
+                        })
+                        const highestId = Math.max(...grabIds);
+                        let generatedId = highestId + 1;
+                        if(episodes.length === 0) {
+                            generatedId = 1;
+                        }
+                        const newEpisode = {
+                            id: generatedId,
+                            title: trimmedTitle,
+                            duration: parsedData.duration
+                        }
+                        episodes.push(newEpisode);
+                        response.statusCode = 201;
+                        response.setHeader('Content-Type', 'application/json');
+                        const serialized = JSON.stringify(newEpisode);
+                        console.log('Generated episode ID:' + generatedId);
+                        response.end(serialized);
+                    }
+                }
+            } catch(error) {
+                response.statusCode = 400;
+                response.end('Invalid JSON');
+            }
+        })
     } else {
         response.setHeader('Content-Type', 'text/plain');
         response.statusCode = 404;
@@ -149,6 +197,10 @@ function receieveRequestResponse(request, response) {
                 }
 
             })
+        } else if(request.url.startsWith('/api/episodes/')) {
+            response.setHeader('Content-Type', 'text/plain');
+            response.statusCode = 200;
+            response.end('Episode PATCH route reached');
         } else {
             response.setHeader('Content-Type', 'text/plain');  
             response.statusCode = 404;

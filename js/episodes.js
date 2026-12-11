@@ -158,7 +158,7 @@ const episodeInformation = [
   },
   {
     id: 7,
-    image: 'img/lockedEpisode.png',
+    image: 'img/endgamePartOne.webp',
     title: `7. Endgame Part 1`,
     description: 'This it. Nando can not be allowed to win.'
   },
